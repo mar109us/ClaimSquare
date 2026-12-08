@@ -45,19 +45,32 @@ function view() {
 }
 
 async function activateSquare(index) {
+    if (squares[index].active) {
+        await removeSquare(index);
+    } else {
+        await addSquare(index);
+    }
     await fetchData()
-    await addSquare(index)
-    markSquareActive(index)
     getActive()
 }
 
 function markSquareActive(index) {
     squares[index].active = true;
-    const pixel =
-        document.getElementById(`pixel-${index}`);
+    const pixel = document.getElementById(`pixel-${index}`);
     pixel.classList.add("pixel--active");
 }
-
+function markSquareInactive(index) {
+    squares[index].active = false;
+    const pixel = document.getElementById(`pixel-${index}`);
+    pixel.classList.remove("pixel--active");
+}
+function clearActiveSquares() {
+    for (let index = 0; index < squares.length;
+         index++) {
+        if (squares[index].active)
+            markSquareInactive(index);
+    }
+}
 
 function getActive() {
     activeSquares = []
@@ -72,8 +85,9 @@ function getActive() {
 async function fetchData() {
     const allSquares = await getSquares()
     console.log("All from server:", allSquares)
+    clearActiveSquares()
     for (let square of allSquares) {
         markSquareActive(square.index)
     }
 }
-setInterval(fetchData, 250)
+setInterval(fetchData, 500)

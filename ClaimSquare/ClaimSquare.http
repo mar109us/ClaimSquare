@@ -4,10 +4,13 @@
 GET {{path}}/data
 Accept: application/json
 
-### add squares
+### add square
 POST {{path}}/data
 Content-Type: application/json 
 
 {
   "index": 5
 }
+
+### remove square
+DELETE {{path}}/data/5

@@ -14,3 +14,9 @@ async function addSquare(index) {
     let response = await apiPost('/data', {index: index});
     return response
 }
+
+async function removeSquare(index) {
+    const response = await
+        axios.delete(`/data/${index}`);
+    return response.data;
+}  

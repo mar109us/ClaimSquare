@@ -32,7 +32,15 @@ public class Program {
             });
             return Results.NoContent();
         });
-        
+        app.MapDelete("/data/{index}", (int index) => {    
+            foreach (var dataResult in data) {             
+                if (dataResult.Index == index) {           
+                    data.Remove(dataResult);               
+                    return Results.NoContent();            
+                }                                          
+            }                                              
+            return Results.NotFound("Denne square er ikke claimet");                                         
+        });  
         app.Run();
     }
 }
