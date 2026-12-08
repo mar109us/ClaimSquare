@@ -45,17 +45,17 @@ function view() {
     return board;
 }
 
-function activateSquare(index) {
-    const pixel = document.getElementById(`pixel-${index}`);
-    if (squares[index].active) {
-        squares[index].active = false
-        pixel.classList.remove("pixel--active");
-    }
-    else {
-        squares[index].active = true;
-        pixel.classList.add("pixel--active");
-    }
+async function activateSquare(index) {
+    await addSquare(index)
+    markSquareActive(index)
     getActive()
+}
+
+function markSquareActive(index) {
+    squares[index].active = true;
+    const pixel =
+        document.getElementById(`pixel-${index}`);
+    pixel.classList.add("pixel--active");
 }
 
 
@@ -63,18 +63,17 @@ function getActive() {
     activeSquares = []
     for (let square of squares) {
         if (square.active) {
-            activeSquares.push(square)
+            activeSquares.push(square.index)
         }
     }
     console.log(activeSquares);
 }
 
 async function fetchData() {
-    let allSquares = await getSquares()
+    const allSquares = await getSquares()
     console.log("All from server:", allSquares)
     for (let square of allSquares) {
-        console.log(square.index)
-        activateSquare(square.index)
+        markSquareActive(square.index)
     }
 }
 fetchData()

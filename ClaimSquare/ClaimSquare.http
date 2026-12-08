@@ -3,3 +3,11 @@
 ### get all squares
 GET {{path}}/data
 Accept: application/json
+
+### add squares
+POST {{path}}/data
+Content-Type: application/json 
+
+{
+  "index": 5
+}

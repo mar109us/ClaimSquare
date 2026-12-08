@@ -9,8 +9,7 @@ public class Program {
         app.UseDefaultFiles();                                 
         app.UseStaticFiles(); 
         
-        var data = new List<Square>
-        {
+        var data = new List<Square> {
             new() { Index = 0},
             new() { Index = 1},
         };
@@ -20,6 +19,18 @@ public class Program {
             foreach (Square dataResult in data)
                 result.Add(new SquareDTO(dataResult));
             return result;
+        });
+        
+        app.MapPost("/data", (AddSquare request) => {
+            foreach (var dataResult in data) {
+                if (dataResult.Index == request.Index) {
+                    return Results.Conflict("Denne square er claimet allerede");
+                }
+            }
+            data.Add(new Square {
+                Index = request.Index,
+            });
+            return Results.NoContent();
         });
         
         app.Run();

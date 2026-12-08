@@ -9,3 +9,8 @@ async function apiPost(path, data) {
 function getSquares() {
     return apiGet('/data');
 }
+
+async function addSquare(index) {
+    let response = await apiPost('/data', {index: index});
+    return response
+}
