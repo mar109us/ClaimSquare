@@ -16,7 +16,6 @@ class SQUARE {
 let squares = []
 let activeSquares = []
 
-
 function createBoard() {
     for (let rowIndex = 0; rowIndex < board.row; rowIndex++) {
         for (let columnIndex = 0; columnIndex < board.column; columnIndex++) {
@@ -46,6 +45,7 @@ function view() {
 }
 
 async function activateSquare(index) {
+    await fetchData()
     await addSquare(index)
     markSquareActive(index)
     getActive()
@@ -76,4 +76,4 @@ async function fetchData() {
         markSquareActive(square.index)
     }
 }
-fetchData()
+setInterval(fetchData, 250)
