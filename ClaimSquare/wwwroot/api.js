@@ -7,16 +7,16 @@ async function apiPost(path, data) {
     return response.data;
 }
 function getSquares() {
-    return apiGet('/data');
+    return apiGet('data');
 }
 
 async function addSquare(index) {
-    let response = await apiPost('/data', {index: index});
+    let response = await apiPost('data', {index: index});
     return response
 }
 
 async function removeSquare(index) {
     const response = await
-        axios.delete(`/data/${index}`);
+        axios.delete(`data/${index}`);
     return response.data;
 }  
