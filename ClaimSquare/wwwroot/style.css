@@ -3,23 +3,13 @@
 }
 
 body {
-    height: 7500px;
-    width: 7500px;
     margin: 0;
 }
 
-#app {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+#board {
+    display: block;
+    image-rendering: pixelated;
+    background-image:
+        linear-gradient(lightgray 1px, transparent 1px),
+        linear-gradient(90deg, lightgray 1px, transparent 1px);
 }
-
-.pixel {
-    width: 15px;
-    height: 15px;
-    border: 0.1px solid lightgray;
-}
-
-.pixel--active {
-    background-color: black;
-} 

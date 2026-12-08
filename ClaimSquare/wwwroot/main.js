@@ -1,8 +1,11 @@
-const app = document.getElementById("app");
+const canvas = document.getElementById("board");
+const context = canvas.getContext("2d");
 
 const board = {
     row: 500,
     column: 500,
+    squareSize: 15,
+    activeColor: "black",
 }
 
 class SQUARE {
@@ -25,24 +28,35 @@ function createBoard() {
 }
 createBoard()
 
-function updateView() {
-    app.innerHTML = view()
+function setupCanvas() {
+    canvas.width = board.column;
+    canvas.height = board.row;
+    canvas.style.width = `${board.column * board.squareSize}px`;
+    canvas.style.height = `${board.row * board.squareSize}px`;
+    canvas.style.backgroundSize = `${board.squareSize}px ${board.squareSize}px`;
+    context.fillStyle = board.activeColor;
 }
-updateView()
+setupCanvas()
 
-function view() {
-    let board = ""
-    for (let index = 0; index < squares.length;
-         index++) {
-        let pixelClass = "pixel";
-        if (squares[index].active) pixelClass = "pixel pixel--active";
-        board += `
-            <div id="pixel-${index}"                 
-            class="${pixelClass}"                              
-            onclick="activateSquare(${index})"></div>`
+function drawSquare(index) {
+    const square = squares[index];
+    if (square.active) {
+        context.fillRect(square.column, square.row, 1, 1);
+    } else {
+        context.clearRect(square.column, square.row, 1, 1);
     }
-    return board;
 }
+
+function handleBoardClick(event) {
+    const column = Math.floor(event.offsetX / board.squareSize);
+    const row = Math.floor(event.offsetY / board.squareSize);
+    if (column < 0 || column >= board.column) return;
+    if (row < 0 || row >= board.row) return;
+    const index = row * board.column + column;
+    console.log(`Clicked square ${index} (row ${row}, column ${column})`);
+    activateSquare(index);
+}
+
 let savingCount = 0
 let changeNumber = 0
 async function activateSquare(index) {
@@ -65,13 +79,11 @@ async function activateSquare(index) {
 
 function markSquareActive(index) {
     squares[index].active = true;
-    const pixel = document.getElementById(`pixel-${index}`);
-    pixel.classList.add("pixel--active");
+    drawSquare(index);
 }
 function markSquareInactive(index) {
     squares[index].active = false;
-    const pixel = document.getElementById(`pixel-${index}`);
-    pixel.classList.remove("pixel--active");
+    drawSquare(index);
 }
 function clearActiveSquares() {
     for (let index = 0; index < squares.length;
