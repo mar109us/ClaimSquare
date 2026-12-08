@@ -89,4 +89,4 @@ async function fetchData() {
         markSquareActive(square.index)
     }
 }
-setInterval(fetchData, 500)
+setInterval(fetchData, 1000)
