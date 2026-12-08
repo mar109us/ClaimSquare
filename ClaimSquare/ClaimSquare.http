@@ -1,11 +1,5 @@
 @path = http://localhost:5180
 
-GET {{path}}/openapi/v1.json
+### get all squares
+GET {{path}}/data
 Accept: application/json
-
-###
-
-GET {{path}}/weatherforecast/
-Accept: application/json
-
-###

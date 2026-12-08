@@ -9,6 +9,19 @@ public class Program {
         app.UseDefaultFiles();                                 
         app.UseStaticFiles(); 
         
+        var data = new List<Square>
+        {
+            new() { Index = 0},
+            new() { Index = 1},
+        };
+
+        app.MapGet("/data", () => {
+            var result = new List<SquareDTO>();
+            foreach (Square dataResult in data)
+                result.Add(new SquareDTO(dataResult));
+            return result;
+        });
+        
         app.Run();
     }
 }

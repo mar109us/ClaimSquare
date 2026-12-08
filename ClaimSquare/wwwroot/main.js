@@ -14,6 +14,8 @@ class SQUARE {
 }
 
 let squares = []
+let activeSquares = []
+
 
 function createBoard() {
     for (let rowIndex = 0; rowIndex < board.row; rowIndex++) {
@@ -53,6 +55,26 @@ function activateSquare(index) {
         squares[index].active = true;
         pixel.classList.add("pixel--active");
     }
+    getActive()
 }
 
 
+function getActive() {
+    activeSquares = []
+    for (let square of squares) {
+        if (square.active) {
+            activeSquares.push(square)
+        }
+    }
+    console.log(activeSquares);
+}
+
+async function fetchData() {
+    let allSquares = await getSquares()
+    console.log("All from server:", allSquares)
+    for (let square of allSquares) {
+        console.log(square.index)
+        activateSquare(square.index)
+    }
+}
+fetchData()
