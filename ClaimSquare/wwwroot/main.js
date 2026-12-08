@@ -46,11 +46,12 @@ function view() {
 
 async function activateSquare(index) {
     if (squares[index].active) {
+        markSquareInactive(index);
         await removeSquare(index);
     } else {
+        markSquareActive(index);
         await addSquare(index);
     }
-    await fetchData()
     getActive()
 }
 
@@ -79,12 +80,10 @@ function getActive() {
             activeSquares.push(square.index)
         }
     }
-    console.log(activeSquares);
 }
 
 async function fetchData() {
     const allSquares = await getSquares()
-    console.log("All from server:", allSquares)
     clearActiveSquares()
     for (let square of allSquares) {
         markSquareActive(square.index)
