@@ -1,0 +1,25 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    height: 7500px;
+    width: 7500px;
+    margin: 0;
+}
+
+#app {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.pixel {
+    width: 15px;
+    height: 15px;
+    border: 0.1px solid lightgray;
+}
+
+.pixel--active {
+    background-color: tomato;
+} 
