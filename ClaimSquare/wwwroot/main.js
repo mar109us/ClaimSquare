@@ -43,15 +43,23 @@ function view() {
     }
     return board;
 }
-
+let savingCount = 0
+let changeNumber = 0
 async function activateSquare(index) {
-    if (squares[index].active) {
-        markSquareInactive(index);
-        await removeSquare(index);
-    } else {
-        markSquareActive(index);
-        await addSquare(index);
+    savingCount++
+    changeNumber++
+    try {
+        if (squares[index].active) {
+            markSquareInactive(index);
+            await removeSquare(index);
+        } else {
+            markSquareActive(index);
+            await addSquare(index);
+        }
+    } catch (error) {
+        console.error(`Could not save square ${index}:`, error.message);
     }
+    savingCount--
     getActive()
 }
 
@@ -83,7 +91,10 @@ function getActive() {
 }
 
 async function fetchData() {
+    if (savingCount > 0) return
+    const changeNumberAtStart = changeNumber
     const allSquares = await getSquares()
+    if (changeNumber !== changeNumberAtStart) return
     clearActiveSquares()
     for (let square of allSquares) {
         markSquareActive(square.index)
