@@ -1,0 +1,11 @@
+@path = http://localhost:5180
+
+GET {{path}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{path}}/weatherforecast/
+Accept: application/json
+
+###
