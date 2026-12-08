@@ -44,15 +44,15 @@ function view() {
 }
 
 function activateSquare(index) {
-    squares[index].active = true;
-    console.log(squares[index]);
-    updateSquareView(index);
+    const pixel = document.getElementById(`pixel-${index}`);
+    if (squares[index].active) {
+        squares[index].active = false
+        pixel.classList.remove("pixel--active");
+    }
+    else {
+        squares[index].active = true;
+        pixel.classList.add("pixel--active");
+    }
 }
-
-function updateSquareView(index) {
-    const pixel =
-        document.getElementById(`pixel-${index}`);
-    pixel.classList.add("pixel--active");
-} 
 
 
