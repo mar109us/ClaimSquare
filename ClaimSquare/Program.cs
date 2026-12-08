@@ -22,6 +22,9 @@ public class Program {
         });
 
         app.MapPost("/data", (AddSquare request) => {
+            if (!BoardRules.IsValidIndex(request.Index)) {
+                return Results.BadRequest("Index må være et tall fra 0 til 249999");
+            }
             if (!ColorRules.IsValid(request.Color)) {
                 return Results.BadRequest("Fargen må skrives som #rrggbb, for eksempel #ff0000");
             }
