@@ -9,11 +9,8 @@ public class Program {
         app.UseDefaultFiles();                                 
         app.UseStaticFiles(); 
         
-        var data = new List<Square> {
-            new() { Index = 0},
-            new() { Index = 1},
-        };
-
+        var data = SquareStorage.Load();  
+        
         app.MapGet("/data", () => {
             var result = new List<SquareDTO>();
             foreach (Square dataResult in data)
@@ -27,15 +24,15 @@ public class Program {
                     return Results.Conflict("Denne square er claimet allerede");
                 }
             }
-            data.Add(new Square {
-                Index = request.Index,
-            });
+            data.Add(new Square { Index = request.Index });
+            SquareStorage.Save(data); 
             return Results.NoContent();
         });
-        app.MapDelete("/data/{index}", (int index) => {    
+        app.MapDelete("/data/{index}", (int index) => {  
             foreach (var dataResult in data) {             
                 if (dataResult.Index == index) {           
                     data.Remove(dataResult);               
+                    SquareStorage.Save(data); 
                     return Results.NoContent();            
                 }                                          
             }                                              
