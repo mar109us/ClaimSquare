@@ -7,9 +7,19 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="board" onclick="handleBoardClick(event)"></canvas>
+    <header class="toolbar">
+        <div id="palette" class="palette"></div>
+    </header>
+    <main>
+        <canvas id="board"
+                onmousedown="startDrawing(event)"
+                onmousemove="continueDrawing(event)"
+                onmouseup="stopDrawing()"
+                onmouseleave="stopDrawing()"></canvas>
+    </main>
 </body>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="settings.js"></script>
 <script src="api.js"></script>
 <script src="main.js"></script>
 </html>

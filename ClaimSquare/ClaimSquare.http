@@ -9,7 +9,16 @@ POST {{path}}/data
 Content-Type: application/json 
 
 {
-  "index": 5
+  "index": 5,
+  "color": "#e53935"
+}
+
+### change color of a claimed square
+PUT {{path}}/data/5
+Content-Type: application/json
+
+{
+  "color": "#729fd6"
 }
 
 ### remove square

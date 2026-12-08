@@ -6,8 +6,50 @@ body {
     margin: 0;
 }
 
+.toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    background-color: white;
+    border-bottom: 1px solid lightgray;
+}
+
+.palette {
+    display: flex;
+    gap: 6px;
+}
+
+.palette__hue {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.palette__color {
+    width: 26px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.palette__color--selected {
+    outline: 3px solid black;
+}
+
+main {
+    margin-top: 76px;
+}
+
 #board {
     display: block;
+    cursor: crosshair;
     image-rendering: pixelated;
     background-image:
         linear-gradient(lightgray 1px, transparent 1px),

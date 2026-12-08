@@ -6,38 +6,66 @@ public class Program {
         builder.Services.AddAuthorization();
         builder.Services.AddOpenApi();
         var app = builder.Build();
-        app.UseDefaultFiles();                                 
-        app.UseStaticFiles(); 
-        
-        var data = SquareStorage.Load();  
-        
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
+
+        var data = SquareStorage.Load();
+        var dataLock = new Lock();
+
         app.MapGet("/data", () => {
-            var result = new List<SquareDTO>();
-            foreach (Square dataResult in data)
-                result.Add(new SquareDTO(dataResult));
-            return result;
-        });
-        
-        app.MapPost("/data", (AddSquare request) => {
-            foreach (var dataResult in data) {
-                if (dataResult.Index == request.Index) {
-                    return Results.Conflict("Denne square er claimet allerede");
-                }
+            lock (dataLock) {
+                var result = new List<SquareDTO>();
+                foreach (Square dataResult in data)
+                    result.Add(new SquareDTO(dataResult));
+                return result;
             }
-            data.Add(new Square { Index = request.Index });
-            SquareStorage.Save(data); 
-            return Results.NoContent();
         });
-        app.MapDelete("/data/{index}", (int index) => {  
-            foreach (var dataResult in data) {             
-                if (dataResult.Index == index) {           
-                    data.Remove(dataResult);               
-                    SquareStorage.Save(data); 
-                    return Results.NoContent();            
-                }                                          
-            }                                              
-            return Results.NotFound("Denne square er ikke claimet");                                         
-        });  
+
+        app.MapPost("/data", (AddSquare request) => {
+            if (!ColorRules.IsValid(request.Color)) {
+                return Results.BadRequest("Fargen må skrives som #rrggbb, for eksempel #ff0000");
+            }
+            lock (dataLock) {
+                foreach (var dataResult in data) {
+                    if (dataResult.Index == request.Index) {
+                        return Results.Conflict("Denne square er claimet allerede");
+                    }
+                }
+                data.Add(new Square {
+                    Index = request.Index,
+                    Color = request.Color,
+                });
+                SquareStorage.Save(data);
+                return Results.NoContent();
+            }
+        });
+        app.MapPut("/data/{index}", (int index, ChangeSquareColor request) => {
+            if (!ColorRules.IsValid(request.Color)) {
+                return Results.BadRequest("Fargen må skrives som #rrggbb, for eksempel #ff0000");
+            }
+            lock (dataLock) {
+                foreach (var dataResult in data) {
+                    if (dataResult.Index == index) {
+                        dataResult.Color = request.Color;
+                        SquareStorage.Save(data);
+                        return Results.NoContent();
+                    }
+                }
+                return Results.NotFound("Denne square er ikke claimet");
+            }
+        });
+        app.MapDelete("/data/{index}", (int index) => {
+            lock (dataLock) {
+                foreach (var dataResult in data) {
+                    if (dataResult.Index == index) {
+                        data.Remove(dataResult);
+                        SquareStorage.Save(data);
+                        return Results.NoContent();
+                    }
+                }
+                return Results.NotFound("Denne square er ikke claimet");
+            }
+        });
         app.Run();
     }
 }
